@@ -34,7 +34,7 @@
 
 Name:           perl-DBI
 Version:        1.641
-Release:        3%{?dist}
+Release:        2%{?dist}
 Summary:        A database access API for perl
 License:        GPL+ or Artistic
 URL:            http://dbi.perl.org/
@@ -214,9 +214,6 @@ make test
 %endif
 
 %changelog
-* Fri Mar 29 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1.641-3
-- Rebuild with enable hardening (bug #1636329)
-
 * Wed Jan 16 2019 Petr Šabata <contyk@redhat.com> - 1.641-2
 - Rebuilding for multicontext errata test purposes (rhbz#1666480)
 
