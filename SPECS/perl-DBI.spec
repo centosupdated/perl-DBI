@@ -34,7 +34,7 @@
 
 Name:           perl-DBI
 Version:        1.641
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A database access API for perl
 License:        GPL+ or Artistic
 URL:            http://dbi.perl.org/
@@ -67,6 +67,7 @@ BuildRequires:  perl(DynaLoader)
 BuildRequires:  perl(Errno)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(Fcntl)
+BuildRequires:  perl(FileHandle)
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Getopt::Long)
@@ -99,6 +100,7 @@ BuildRequires:  perl(MLDBM)
 BuildRequires:  perl(SQL::Statement) >= 1.402
 %endif
 # Tests
+BuildRequires:  perl(blib)
 BuildRequires:  perl(B)
 BuildRequires:  perl(Benchmark)
 BuildRequires:  perl(Encode)
@@ -120,6 +122,7 @@ Suggests:       perl(Clone) >= 0.34
 %if %{with perl_DBI_enables_DB_File}
 Suggests:       perl(DB_File)
 %endif
+Requires:       perl(FileHandle)
 Requires:       perl(Math::BigInt)
 %if %{with perl_DBI_enables_MLDBM}
 Suggests:       perl(MLDBM)
@@ -214,6 +217,9 @@ make test
 %endif
 
 %changelog
+* Mon Nov 22 2021 Jitka Plesnikova <jplesnik@redhat.com> - 1.641-4
+- BR: perl(blib), perl(FileHandle) for tests
+
 * Fri Mar 29 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1.641-3
 - Rebuild with enable hardening (bug #1636329)
 
